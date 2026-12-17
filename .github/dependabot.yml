@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+      androidx:
+        patterns:
+          - "androidx.*"
+      test:
+        patterns:
+          - "junit:junit"
+          - "org.robolectric:*"
+    ignore:
+      # compileSdk is 36; these lines require compileSdk 37+ (Compose 1.12+ also requires AGP 9.1+).
+      # Remove the entries after raising compileSdk in app/build.gradle.kts.
+      - dependency-name: "androidx.core:core-ktx"
+        versions: [">=1.19.0"]
+      - dependency-name: "androidx.lifecycle:*"
+        versions: [">=2.11.0"]
+      - dependency-name: "androidx.compose:compose-bom"
+        versions: [">=2026.08.00"]
+      # AGP 9 is a breaking migration (built-in Kotlin, new DSL); upgrade deliberately.
+      - dependency-name: "com.android.application"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"

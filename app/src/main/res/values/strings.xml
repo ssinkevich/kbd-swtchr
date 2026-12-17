@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">kbd-swtchr</string>
+    <string name="process_text_label">Switch layout</string>
+
+    <string name="direction_state">%1$s → %2$s</string>
+    <string name="action_swap_direction">Swap direction</string>
+    <string name="auto_detect">Auto-detect</string>
+
+    <string name="input_label">Typed text (%1$s)</string>
+    <string name="input_placeholder">Type or paste text, e.g. ghbdtn</string>
+    <string name="output_label">Result (%1$s)</string>
+    <string name="output_placeholder">The converted text appears here</string>
+
+    <string name="action_paste">Paste</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_copied">Copied</string>
+    <string name="action_share">Share</string>
+    <string name="action_replace">Replace selection</string>
+
+    <string name="clip_label">Converted text</string>
+    <string name="share_chooser_title">Share result</string>
+    <string name="snackbar_copied">Copied to clipboard</string>
+    <string name="snackbar_clipboard_empty">Clipboard has no text</string>
+</resources>
