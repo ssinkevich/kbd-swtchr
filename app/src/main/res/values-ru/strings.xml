@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_text_label">Сменить раскладку</string>
+
+    <string name="direction_state">%1$s → %2$s</string>
+    <string name="action_swap_direction">Поменять направление</string>
+    <string name="auto_detect">Автоопределение</string>
+
+    <string name="input_label">Набранный текст (%1$s)</string>
+    <string name="input_placeholder">Введите или вставьте текст, например руддщ</string>
+    <string name="output_label">Результат (%1$s)</string>
+    <string name="output_placeholder">Здесь появится преобразованный текст</string>
+
+    <string name="action_paste">Вставить</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_copy">Копировать</string>
+    <string name="action_copied">Скопировано</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_replace">Заменить выделенное</string>
+
+    <string name="clip_label">Преобразованный текст</string>
+    <string name="share_chooser_title">Поделиться результатом</string>
+    <string name="snackbar_copied">Скопировано в буфер обмена</string>
+    <string name="snackbar_clipboard_empty">В буфере обмена нет текста</string>
+</resources>
