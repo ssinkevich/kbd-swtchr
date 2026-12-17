@@ -28,6 +28,10 @@ updates:
       # AGP 9 is a breaking migration (built-in Kotlin, new DSL); upgrade deliberately.
       - dependency-name: "com.android.application"
         update-types: ["version-update:semver-major"]
+      # AGP 8 cannot run on Gradle 9.6+ (it uses an internal API Gradle removed); move to
+      # Gradle 9 together with AGP 9.
+      - dependency-name: "gradle-wrapper"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
