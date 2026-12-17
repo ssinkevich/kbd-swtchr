@@ -72,7 +72,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ssinkevich.kbdswtchr.R
 import com.ssinkevich.kbdswtchr.layout.Direction
@@ -80,7 +79,6 @@ import com.ssinkevich.kbdswtchr.platform.Clipboard
 import com.ssinkevich.kbdswtchr.ui.theme.KbdSwtchrTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 private val WideLayoutMinWidth = 600.dp
 private val MaxContentWidth = 1040.dp
@@ -163,7 +161,7 @@ fun SwitcherScreen(
     onShare: () -> Unit,
     onReplace: () -> Unit,
 ) {
-    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
+    val locale = LocalConfiguration.current.locales.get(0)
     val sourceName = languageDisplayName(state.sourceLanguageTag, locale)
     val targetName = languageDisplayName(state.targetLanguageTag, locale)
 

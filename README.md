@@ -40,7 +40,7 @@ them. If the counts tie, it keeps the previous direction.
 
 ## Building
 
-Requirements: JDK 17 or newer and the Android SDK with platform 35. Android Studio provides
+Requirements: JDK 17 or newer and the Android SDK with platform 36. Android Studio provides
 both. Without Android Studio, install the
 [command-line tools](https://developer.android.com/studio#command-tools), then point
 `ANDROID_HOME` or `local.properties` (`sdk.dir=...`) at the SDK.
@@ -159,10 +159,11 @@ The release workflow's run summary also prints the certificate's SHA-256 digest.
   read-only tokens. Only the release-publishing job can write repository contents, and it never
   sees the signing secrets. Dependabot proposes updates weekly.
 
-### Why compileSdk is 35
+### Why compileSdk is 36 and targetSdk 35
 
-`compileSdk` and `targetSdk` are deliberately set to 35. Newer AndroidX releases (core 1.17+,
-activity 1.11+, Material 3 1.5+) require a newer `compileSdk`, so those lines are held back in
-`libs.versions.toml` and `.github/dependabot.yml`. A Dependabot pull request that needs a newer
-`compileSdk` fails the `checkDebugAarMetadata` step in CI. Close it, or raise `compileSdk` first.
-Raising `compileSdk` alone doesn't change runtime behavior; raising `targetSdk` does.
+`compileSdk` is 36 and `targetSdk` is 35. Raising `compileSdk` only changes which APIs the code
+can compile against; raising `targetSdk` changes runtime behavior, so that stays deliberate.
+Newer AndroidX releases (core 1.19+, lifecycle 2.11+, Compose BOM 2026.08+ with Compose UI 1.12+
+and Material 3 1.5+) require `compileSdk` 37 (Compose also AGP 9.1+), so those lines are held back in `gradle/libs.versions.toml` and
+`.github/dependabot.yml`. A Dependabot pull request that needs a newer `compileSdk` fails the
+`checkDebugAarMetadata` step in CI. Close it, or raise `compileSdk` first.

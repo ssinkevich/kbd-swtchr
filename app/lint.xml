@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <lint>
-    <!-- compileSdk/targetSdk are intentionally pinned to 35 (see gradle/libs.versions.toml);
-         newer AndroidX releases need compileSdk 36, so "newer version available" is expected noise.
+    <!-- targetSdk is intentionally 35 and compileSdk 36 (see gradle/libs.versions.toml);
+         newer AndroidX releases need compileSdk 37, so "newer version available" is expected noise.
          Dependency updates are proposed by Dependabot instead. -->
     <issue id="GradleDependency" severity="ignore" />
     <issue id="AndroidGradlePluginVersion" severity="ignore" />

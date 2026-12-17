@@ -14,7 +14,7 @@ val releaseDebugSigned = providers.gradleProperty("kbd.release.debugSigned").orN
 
 android {
     namespace = "com.ssinkevich.kbdswtchr"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.ssinkevich.kbdswtchr"
